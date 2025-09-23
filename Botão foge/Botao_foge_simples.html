@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"> <!-- Define a codificação de caracteres como UTF-8, garantindo suporte a acentos -->
+  <title>Botão que foge do mouse</title> <!-- Título exibido na aba do navegador -->
+
+  <style>
+    /* Estilização do corpo da página */
+    body {
+      display: flex; /* Define layout flexível */
+      justify-content: center; /* Centraliza o conteúdo horizontalmente */
+      align-items: center; /* Centraliza o conteúdo verticalmente */
+      height: 100vh; /* Faz o body ocupar 100% da altura da tela */
+      margin: 0; /* Remove margens padrão do navegador */
+      background: #f0f0f0; /* Define cor de fundo cinza claro */
+    }
+
+    /* Estilização do botão */
+    button {
+      position: absolute; /* Permite posicionar o botão em qualquer lugar da tela */
+      padding: 10px 20px; /* Espaçamento interno (altura e largura) */
+      font-size: 16px; /* Tamanho da fonte do texto */
+      border: none; /* Remove a borda padrão do botão */
+      border-radius: 5px; /* Arredonda os cantos do botão */
+      background: #007bff; /* Cor de fundo azul */
+      color: white; /* Cor do texto em branco */
+      cursor: pointer; /* Mostra o cursor de "mãozinha" quando passa por cima */
+    }
+  </style>
+</head>
+<body>
+  <!-- Botão que será manipulado pelo JavaScript -->
+  <button id="btn">Clique aqui se for capaz</button>
+
+  <script>
+    // Seleciona o botão pelo ID
+    const btn = document.getElementById('btn');
+
+    // Adiciona um evento quando o mouse passar sobre o botão
+    btn.addEventListener('mouseover', () => {
+      // Calcula o espaço horizontal disponível para o botão
+      const largura = window.innerWidth - btn.offsetWidth;
+
+      // Calcula o espaço vertical disponível para o botão
+      const altura = window.innerHeight - btn.offsetHeight;
+
+      // Gera uma posição X aleatória dentro da largura disponível
+      const x = Math.random() * largura;
+
+      // Gera uma posição Y aleatória dentro da altura disponível
+      const y = Math.random() * altura;
+
+      // Define a nova posição do botão na tela
+      btn.style.left = x + 'px';
+      btn.style.top = y + 'px';
+    });
+
+    // Evento para mostrar mensagem quando o botão for clicado
+    btn.addEventListener('click', () => {
+      //gera uma mensagem quando o botão foi clicado.
+      alert('Parabéns, você conseguiu clicar no botão! 🎉');
+    });
+  </script>
+</body>
+</html>
+

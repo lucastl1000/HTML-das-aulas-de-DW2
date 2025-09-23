@@ -1,0 +1,37 @@
+.menu a{
+    display: inline-block; /*Nosso link fica com o formato de bloco*/
+    background-color: green;
+    color:white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 20px;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+
+    transition: transform 1.5s ease, transform 1.5s;
+    transition: background-color 1.5s;
+}
+
+.menu a:hover{ /*hover vai fazer com que o css desse seletor seja aplicado quando
+    o mouse passar por cima da tag */
+    background-color: rgb(4, 58, 16);
+    color:rgb(118, 120, 119);
+    box-shadow: 0px 0px 10px rgba(11, 11, 11,0.5);
+    transform: scale(1.1);
+    /*transform: rotate(45deg);*/ 
+   /* opacity: 0.2; */
+    outline: 2px solid white;
+}
+
+.galeria img{
+    width: 400px; /*Largura*/
+    height: 400px; /*Altura*/
+    margin: 10px;
+    border-radius: 15px;
+
+}
+
+.galeria img:hover{
+    transform:scale(1.1);
+    box-shadow: 0px 0px 15px rgb(53, 53, 53);
+}

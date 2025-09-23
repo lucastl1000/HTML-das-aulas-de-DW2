@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Botão que foge do mouse</title>
+  <style>
+    :root{
+      --bg: linear-gradient(135deg,#f6f9ff 0%, #e8f2ff 100%);
+    }
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{display:flex;align-items:center;justify-content:center;background:var(--bg);}
+
+    .stage{
+      width:90vw;max-width:900px;height:70vh;max-height:600px;background:rgba(255,255,255,0.8);border-radius:16px;box-shadow:0 10px 30px rgba(20,30,60,0.12);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+
+    .hint{position:absolute;left:12px;top:12px;font-size:13px;color:#345;opacity:0.9}
+
+    .runaway-btn{
+      position:absolute;padding:18px 26px;border-radius:999px;border:0;background:#ff6b6b;color:white;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.12);user-select:none;transition:box-shadow .12s, transform .12s;touch-action:none;
+    }
+    .runaway-btn:active{transform:scale(.98);box-shadow:0 4px 12px rgba(0,0,0,0.12)}
+
+    .controls{position:absolute;right:12px;top:12px;font-size:13px;color:#234;display:flex;gap:8px;align-items:center}
+    .controls label{font-size:13px}
+    .controls input[type=range]{width:120px}
+
+    footer{position:absolute;bottom:10px;left:12px;font-size:12px;color:#234;opacity:.8}
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="hint">Tente pegar o botão — clique nele se conseguir!</div>
+
+    <div class="controls">
+      <label for="sensitivity">Sensibilidade</label>
+      <input id="sensitivity" type="range" min="60" max="240" value="120">
+      <label for="speed">Velocidade</label>
+      <input id="speed" type="range" min="6" max="40" value="18">
+    </div>
+
+    <button class="runaway-btn" id="btn">Me pega!</button>
+
+    <footer>Pressione <strong>S</strong> para travar / destravar o botão.</footer>
+  </div>
+
+  <script>
+    (function(){
+      const stage = document.getElementById('stage');
+      const btn = document.getElementById('btn');
+      const sensitivityControl = document.getElementById('sensitivity');
+      const speedControl = document.getElementById('speed');
+
+      // estado
+      let locked = false; // quando true o botão não foge
+      let stageRect = stage.getBoundingClientRect();
+
+      // posição atual do botão (esquerda, topo)
+      let pos = { x: 0, y: 0 };
+      // inicializar centralizado
+      function centerButton(){
+        stageRect = stage.getBoundingClientRect();
+        pos.x = (stageRect.width - btn.offsetWidth)/2;
+        pos.y = (stageRect.height - btn.offsetHeight)/2;
+        setBtnPos(pos.x, pos.y);
+      }
+
+      function setBtnPos(x,y){
+        // limitar dentro da stage
+        const minX = 8;
+        const minY = 8;
+        const maxX = stageRect.width - btn.offsetWidth - 8;
+        const maxY = stageRect.height - btn.offsetHeight - 8;
+        pos.x = Math.max(minX, Math.min(maxX, x));
+        pos.y = Math.max(minY, Math.min(maxY, y));
+        btn.style.left = pos.x + 'px';
+        btn.style.top = pos.y + 'px';
+      }
+
+      // quando o mouse se aproxima, empurramos o botão na direção oposta
+      function onPointerMove(e){
+        if (locked) return;
+        // usar clientX/clientY para mouse e touch
+        const clientX = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
+        const clientY = (e.touches && e.touches[0]) ? e.touches[0].clientY : e.clientY;
+
+        // atualizar rect caso tenha mudado
+        stageRect = stage.getBoundingClientRect();
+
+        // centro do botão
+        const btnRect = btn.getBoundingClientRect();
+        const btnCenter = {
+          x: btnRect.left + btnRect.width/2,
+          y: btnRect.top + btnRect.height/2
+        };
+
+        const dx = btnCenter.x - clientX;
+        const dy = btnCenter.y - clientY;
+        const distance = Math.hypot(dx, dy);
+
+        const avoidRadius = Number(sensitivityControl.value); // quando começar a fugir
+        if (distance < avoidRadius){
+          // vetor unitário apontando do mouse para o botão
+          const ux = dx / (distance || 1);
+          const uy = dy / (distance || 1);
+          const speed = Number(speedControl.value); // quanto desloca em px
+
+          // calcular novo alvo
+          const newX = pos.x + ux * speed;
+          const newY = pos.y + uy * speed;
+
+          setBtnPos(newX, newY);
+        }
+      }
+
+      // permitir travar com a tecla S
+      window.addEventListener('keydown', (ev)=>{
+        if (ev.key.toLowerCase() === 's'){
+          locked = !locked;
+          btn.style.transform = locked ? 'scale(1.03)' : 'none';
+          btn.style.boxShadow = locked ? '0 12px 30px rgba(0,0,0,0.18)' : '';
+        }
+      });
+
+      // clique no botão
+      btn.addEventListener('click', (ev)=>{
+        ev.stopPropagation();
+        alert('Parabéns — você conseguiu clicar!');
+      });
+
+      // eventos de movimento do ponteiro sobre a stage
+      stage.addEventListener('mousemove', onPointerMove);
+      stage.addEventListener('touchmove', onPointerMove, {passive:true});
+
+      // ajustar ao redimensionar
+      window.addEventListener('resize', ()=>{
+        stageRect = stage.getBoundingClientRect();
+        // reajustar posição para não sumir
+        setBtnPos(pos.x, pos.y);
+      });
+
+      // inicializa
+      centerButton();
+
+      // dica: se quiser que o botão seja alcançável no mobile, reduza a sensibilidade
+    })();
+  </script>
+</body>
+</html>

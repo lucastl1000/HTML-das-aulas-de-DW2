@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Código fugitivo</title>
+
+    <style>
+        body{
+            display: flex; /*Define um layout flexível*/
+            justify-content: center; /*centralizar o conteúdo da pagina horizontalmente*/
+            align-items: center; /*centraliza o contúdo verticalmente*/
+            height: 100vh; /*Faz o corpo da pagina ocupar 100% a altura da tela*/
+            margin: 0; /*Remove margens padroes*/
+            background-color: black;/*cor de fundo da pagina*/ 
+        }
+
+        button{
+            position: absolute; /*permite posicionar o botão em qualquer lugar*/
+            padding: 10px 20px; /*espaçamento interno do botão*/
+            font-size: 16px; /*Tamanho da fonte*/
+            border:none; /*Remove a borda do botão*/
+            border-radius: 6px;/*Arredonda os cantos do botão*/
+            background-color: blue; /*cor de fundo do botão*/
+            color: white; /*Cor da fonte do botão*/
+            cursor:pointer; /*Mostra o cursor de "mãozinha" quando passar por
+            cima do botão*/
+        }
+
+    </style>
+
+</head>
+<body>
+    <button id="btn">Clique aqui!</button>
+
+    <script>
+
+        const btn = document.getElementById('btn');//Seleciona o botão pelo ID
+        //Evento para quando o mouse passar por cima do botão
+        btn.addEventListener('mouseover',() =>{
+            //calsula o espaço horizontal da pagina
+            const largura = window.innerWidth - btn.offsetWidth;
+            //calcula o espaço vertical da pagina
+            const altura = window.innerHeight - btn.offsetHeight;
+            //Gera a posição horizontal
+            const x = Math.random() * largura;
+            //Gera a posição vertical
+            const y = Math.random() * altura;
+            //Define uma nova posição aleatoria para o botão
+            btn.style.left= x + 'px';
+            btn.style.top = y + 'px';
+        }); 
+
+    </script>
+
+</body>
+</html>

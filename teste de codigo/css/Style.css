@@ -1,0 +1,41 @@
+.botao a {
+  display: inline-block;          /*deixa o link com formato de bloco inline */
+  background-color: #007BFF;     /* cor de fundo */
+  color: white;                  /* cor do texto */
+  padding: 10px 20px;            /* espaçamento interno */
+  border-radius: 6px;            /* cantos arredondados */
+  text-decoration: none;         /* remove sublinhado */
+  font-family: Arial, sans-serif;/* fonte limpa */
+  font-size: 16px;
+  transition: background-color 0.5s ease, transform 0.5s; 
+  /*cursor: pointer;                mãozinha ao passar o mouse */
+}
+
+
+.botao a:hover{
+  background-color: #218838; /*verde mais escuro   */
+  box-shadow: 0 0 20px rgb(212, 2, 2); /*Sombra envolta do elemento*/
+  opacity: 0.7; /*Opacidade no elemento*/
+  text-shadow: 1px 1px 5px rgb(0, 0, 0); /*Sombra no texto*/
+  outline: 2px solid #fff; /* contorno branco ao redor do botão */
+
+
+  transform: scale(1.1); /*Aumenta um pouco o elemento*/ 
+}
+
+
+/* Estilo padrão das imagens da galeria */
+.galeria img {
+  width: 500px;           /* tamanho fixo */
+  height: auto;           /* mantém a proporção */
+  margin: 10px;
+  border-radius: 10px;    /* cantos arredondados */
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+/* Efeito quando passar o mouse */
+.galeria img:hover {
+  transform: scale(1.1); /* aumenta a imagem */
+  box-shadow: 0px 0px 15px rgba(0,0,0,0.6); /* sombra */
+  opacity: 0.9; /* leve transparência */
+}
